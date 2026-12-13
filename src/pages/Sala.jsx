@@ -29,7 +29,6 @@ export default function Sala() {
   const fotos = sala.fotos?.length ? sala.fotos : [sala.foto];
   // Talleres cuya sala coincide con esta (sin importar mayúsculas ni tildes).
   const enEstaSala = talleres.filter((t) => t.sala && slug(t.sala) === slug(sala.nombre));
-  const otras = salas.lista.filter((s) => s !== sala);
 
   return (
     <>
@@ -70,13 +69,6 @@ export default function Sala() {
               </div>
             </dl>
           )}
-
-          <div className="hero__botones">
-            <Boton a={INSTAGRAM_URL}>Arrendar esta sala</Boton>
-            {otras.map((s) => (
-              <Boton key={s.nombre} a={`/salas/${slug(s.nombre)}`} variante="borde">Ver {s.nombre}</Boton>
-            ))}
-          </div>
         </div>
       </section>
 
