@@ -107,22 +107,13 @@ p { margin: 0; }
 .hero__marco { position: relative; width: 100%; max-width: 540px; }
 .hero__marco .carrusel { width: 78%; aspect-ratio: 4 / 5; }
 
-/* Carrusel discreto (fundido suave + puntos pequeños) */
+/* Carrusel discreto (fundido suave, sin puntos) */
 .carrusel { position: relative; overflow: hidden; }
 .carrusel img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
   opacity: 0; transition: opacity var(--transicion, 1.2s) ease;
 }
 .carrusel img.activa { opacity: 1; }
-.carrusel__puntos {
-  position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 8px;
-}
-.carrusel__puntos button {
-  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  background: rgba(255, 255, 255, 0.5); transition: background .3s, transform .3s;
-}
-.carrusel__puntos button.activo { background: #fff; transform: scale(1.3); }
-.carrusel__puntos button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .carrusel img { transition: none; } }
 .sello {
   position: absolute; left: -36px; bottom: 48px; width: 150px; height: 150px; border-radius: 50%;
@@ -190,15 +181,14 @@ p { margin: 0; }
 .tarjeta-img__accion { margin-top: auto; padding-top: 12px; }
 
 /* Tarjeta de taller clickeable: el link del título se estira sobre toda la tarjeta.
-   El botón de reserva y los puntos del carrusel quedan por encima y siguen funcionando. */
+   El botón de reserva queda por encima y sigue funcionando. */
 .tarjeta-img--enlace { position: relative; transition: transform .25s, box-shadow .25s; }
 .tarjeta-img--enlace:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(58, 53, 50, .10); }
 .tarjeta-img__enlace { color: inherit; text-decoration: none; }
 .tarjeta-img__enlace::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .tarjeta-img__enlace:focus-visible { outline: none; }
 .tarjeta-img--enlace:has(.tarjeta-img__enlace:focus-visible) { outline: 3px solid var(--teal); outline-offset: 3px; }
-.tarjeta-img--enlace .carrusel__puntos, .tarjeta-img--enlace .boton { position: relative; z-index: 1; }
-.tarjeta-img--enlace .carrusel__puntos { position: absolute; }
+.tarjeta-img--enlace .boton { position: relative; z-index: 1; }
 .tarjeta-img--enlace .tarjeta-img__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .tarjeta-img--enlace:hover .link-flecha { color: var(--teal-oscuro); text-decoration: underline; }
 .tarjeta-img__con { font-size: 15px; color: var(--texto-suave); margin-top: -6px; }

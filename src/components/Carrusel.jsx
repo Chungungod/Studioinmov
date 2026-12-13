@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // Carrusel discreto: las fotos se funden una en otra cada `intervalo` ms.
-// Se pausa al pasar el mouse o enfocar los puntos, y no se mueve solo
+// No tiene puntos de navegación: avanza solo. Se pausa al pasar el mouse, y no se mueve solo
 // si la persona pidió reducir el movimiento en su sistema.
 // `fotos` puede ser una lista de direcciones o de { src, alt, posicion }.
 // `intervalo`: cuánto se queda cada foto (ms). `transicion`: cuánto dura el fundido (ms).
@@ -33,8 +33,6 @@ export default function Carrusel({ fotos: lista, alt = '', intervalo = 5000, tra
       style={{ '--transicion': `${transicion}ms` }}
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
-      onFocus={() => setPausado(true)}
-      onBlur={() => setPausado(false)}
     >
       {fotos.map((f, i) => cargadas.has(i) && (
         <img
@@ -46,20 +44,6 @@ export default function Carrusel({ fotos: lista, alt = '', intervalo = 5000, tra
           aria-hidden={i !== actual}
         />
       ))}
-      {fotos.length > 1 && (
-        <div className="carrusel__puntos">
-          {fotos.map((f, i) => (
-            <button
-              key={f.src}
-              type="button"
-              className={i === actual ? 'activo' : ''}
-              aria-label={`Ver foto ${i + 1} de ${fotos.length}`}
-              aria-current={i === actual}
-              onClick={() => setActual(i)}
-            />
-          ))}
-        </div>
-      )}
     </div>
   );
 }
