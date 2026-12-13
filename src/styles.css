@@ -247,7 +247,7 @@ p { margin: 0; }
 
 /* Profesores */
 .profe { display: flex; flex-wrap: wrap; gap: 28px; padding: 24px; }
-.profe > img { flex: 0 0 220px; width: 220px; min-width: 0; height: 280px; border-radius: 24px; box-shadow: 10px 10px 0 var(--rosa-claro); object-fit: cover; }
+.profe > img, .profe__foto img { flex: 0 0 220px; width: 220px; min-width: 0; height: 280px; border-radius: 24px; box-shadow: 10px 10px 0 var(--rosa-claro); object-fit: cover; }
 .profe__cuerpo { flex: 1 1 220px; min-width: 0; padding: 8px 4px 4px; display: flex; flex-direction: column; gap: 12px; }
 .profe h2 { font-size: 32px; margin-top: 4px; }
 .profe p { font-size: 15px; line-height: 1.65; }
@@ -354,7 +354,7 @@ p { margin: 0; }
   .fila__estilo { margin-left: 24px; }
   .grilla { grid-template-columns: 1fr !important; }
   .evento > img { flex-basis: 100%; width: 100%; }
-  .profe > img { flex-basis: 100%; width: 100%; height: 300px; }
+  .profe > img, .profe__foto, .profe__foto img { flex-basis: 100%; width: 100%; height: 300px; }
   .bloque, .caja-borde, .arriendo { padding: 28px 24px; }
   .intro__ilustracion, .tarifas__cabecera img { height: 120px; }
   .horario__cabecera img { height: 110px; }
@@ -687,4 +687,46 @@ p { margin: 0; }
   .visor__flecha { top: auto; bottom: 14px; margin-top: 0; width: 48px; height: 48px; }
   .visor__contador { bottom: 28px; }
   .galeria__miniatura { flex-basis: 70px; height: 52px; }
+}
+
+/* Profesores: tarjetas con vida.
+   - el encabezado entra animado y la ilustración se mece;
+   - cada tarjeta sube al aparecer (las de la derecha un poco después);
+   - la foto queda levemente inclinada, como pegada, y se endereza al pasar el mouse;
+   - una nota a mano con flecha dice su clase principal;
+   - el nombre se subraya a mano y los chips saltan uno a uno. */
+.intro--animada .intro__ilustracion { transform-origin: 50% 100%; animation: aparecer-suave .7s ease .5s both, mecer 5s ease-in-out 1.4s infinite; }
+.profe__foto { position: relative; flex: 0 0 220px; min-width: 0; align-self: flex-start; margin-bottom: 18px; }
+.profe__foto img { display: block; transform: rotate(var(--giro, 0deg)); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease; }
+.profe:hover .profe__foto img { transform: rotate(0) scale(1.03); box-shadow: 14px 14px 0 var(--rosa-claro); }
+.profe .profe__nota { position: absolute; right: -30px; bottom: -26px; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--mano); font-size: 26px; font-weight: 600; color: var(--teal); line-height: 1; transform: rotate(-6deg); pointer-events: none; }
+.profe__nota span { background: var(--crema); padding: 2px 10px; border-radius: 10px; order: 2; }
+.profe__flecha { width: 30px; height: 30px; margin-right: 40px; margin-bottom: -2px; order: 1; }
+.profe__nombre { position: relative; display: inline-block; align-self: flex-start; }
+.profe__subrayado { width: 100%; height: 12px; color: var(--rosa); margin-top: 2px; }
+.profe__subrayado path { stroke-dasharray: 3; stroke-dashoffset: 3; }
+
+.profe--animada { opacity: 0; transform: translateY(36px); }
+.profe--visible { opacity: 1; transform: none; animation: profe-entra .8s cubic-bezier(.2, .9, .3, 1.1) calc(var(--col) * .18s) backwards; }
+@keyframes profe-entra { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+.profe--animada .profe__foto img { opacity: 0; }
+.profe--visible .profe__foto img { opacity: 1; animation: foto-pegada .9s cubic-bezier(.34, 1.4, .64, 1) calc(.15s + var(--col) * .18s) backwards; }
+@keyframes foto-pegada { from { opacity: 0; transform: rotate(calc(var(--giro) * -4)) scale(.85); } to { opacity: 1; transform: rotate(var(--giro)); } }
+.profe--animada .profe__nota { opacity: 0; }
+.profe--visible .profe__nota { animation: aparecer-suave .5s ease calc(1.1s + var(--col) * .18s) both; }
+.profe--visible .profe__flecha path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar .45s ease-out calc(.9s + var(--col) * .18s) forwards; }
+.profe--visible .profe__subrayado path { animation: dibujar .9s ease-in-out calc(.7s + var(--col) * .18s) forwards; }
+.profe--animada .profe__clases .chip { opacity: 0; }
+.profe--visible .profe__clases .chip { animation: chip-salta .45s cubic-bezier(.34, 1.56, .64, 1) calc(1s + var(--col) * .18s + var(--j) * .08s) both; }
+@keyframes chip-salta { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 720px) {
+  .profe__foto { flex-basis: 100%; }
+  .profe__nota { right: 10px; bottom: -24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro--animada .intro__ilustracion { animation: none; }
+  .profe--animada, .profe--animada .profe__foto img, .profe--animada .profe__nota, .profe--animada .profe__clases .chip { opacity: 1; transform: none; animation: none !important; }
+  .profe--animada .profe__foto img { transform: rotate(var(--giro)); }
+  .profe__subrayado path, .profe__flecha path { stroke-dashoffset: 0 !important; animation: none !important; }
 }
