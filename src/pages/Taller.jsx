@@ -4,7 +4,7 @@ import { useContenido, useContenidoEstado } from '../lib/contenido.js';
 import { slug } from '../data/secciones.js';
 import { AGENDAPRO_URL } from '../data/sitio.js';
 import { Banner, Boton, IntroPagina } from '../components/Bloques.jsx';
-import Carrusel from '../components/Carrusel.jsx';
+import Galeria from '../components/Galeria.jsx';
 
 // Compara nombres sin importar mayúsculas ni tildes.
 const mismoNombre = (a = '', b = '') => slug(a) === slug(b);
@@ -47,8 +47,7 @@ export default function Taller() {
 
       <section className="contenedor taller">
         <div className="taller__fotos">
-          {fotos.length > 1 && <Carrusel className="foto-redondeada" fotos={fotos} alt={taller.nombre} />}
-          {fotos.length === 1 && <img className="foto-redondeada" src={fotos[0]} alt={taller.nombre} />}
+          <Galeria fotos={fotos} alt={taller.nombre} />
         </div>
 
         <div className="taller__info">

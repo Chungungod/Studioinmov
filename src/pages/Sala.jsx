@@ -5,7 +5,7 @@ import { slug } from '../data/secciones.js';
 import { useContenido } from '../lib/contenido.js';
 import { INSTAGRAM_URL } from '../data/sitio.js';
 import { Boton, IntroPagina } from '../components/Bloques.jsx';
-import Carrusel from '../components/Carrusel.jsx';
+import Galeria from '../components/Galeria.jsx';
 
 export default function Sala() {
   const { nombre } = useParams();
@@ -39,9 +39,7 @@ export default function Sala() {
 
       <section className="contenedor taller">
         <div className="taller__fotos">
-          {fotos.length > 1
-            ? <Carrusel className="foto-redondeada" fotos={fotos} alt={sala.nombre} />
-            : <img className="foto-redondeada" src={fotos[0]} alt={sala.nombre} />}
+          <Galeria fotos={fotos} alt={sala.nombre} />
         </div>
 
         <div className="taller__info">
