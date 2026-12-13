@@ -24,7 +24,6 @@ export default function Inicio() {
     <>
       <section className="contenedor hero">
         <div className="hero__texto">
-          <p className="kicker" style={{ marginBottom: 20 }}>{inicio.kicker}</p>
           <h1 className="hero__titulo">
             {inicio.titulo.map((linea, i) => <span key={i}>{linea}<br /></span>)}
             <Garabato tipo="destello" className="hero__destello" />

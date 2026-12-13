@@ -2,7 +2,6 @@
 import { fotosReformer, fotosSalaDanza, img, ilustracion } from './imagenes.js';
 
 export const inicio = {
-  kicker: 'DANZA · PILATES · YOGA',
   titulo: ['el cuerpo', 'también', 'se expresa'],
   bajada: 'Un estudio pequeño y cálido en Ñuñoa para moverte a tu ritmo: grupos reducidos, profes cercanos y una sala hecha para habitar el movimiento.',
   // Parte de la bajada que aparece encerrada en un círculo hecho a mano.
