@@ -57,6 +57,9 @@ export const fotosSalaDanza = [salaDanza1, salaDanza2, salaDanza3, salaDanza4];
 
 // Fotos de la sala de pilates reformer (tarjetas de inicio, talleres y salas).
 export const fotosReformer = [reformer1, reformer2, reformer3, reformer4, reformer5];
+
+// Fotos de la sala reformer (página Salas): solo el espacio, sin personas.
+export const fotosSalaReformer = [reformer1, reformer2, reformer4, reformer5];
 // Fotos del carrusel de la portada. Para agregar otra, impórtala arriba
 // y súmala a esta lista con su descripción.
 export const carruselInicio = [

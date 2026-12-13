@@ -1,5 +1,5 @@
 // Contenido de cada página. Los textos entre [corchetes] están pendientes.
-import { fotosReformer, fotosSalaDanza, img, ilustracion } from './imagenes.js';
+import { fotosReformer, fotosSalaDanza, fotosSalaReformer, img, ilustracion } from './imagenes.js';
 
 export const inicio = {
   titulo: ['el cuerpo', 'también', 'se expresa'],
@@ -167,7 +167,7 @@ export const promo = {
 
 export const salas = {
   lista: [
-    { nombre: 'sala reformer', foto: img.salaReformer, fotos: fotosReformer, texto: '[Descripción breve: luz, piso, ambiente.]', items: ['3 reformers', 'Máx. 3 personas', '[m²]'] },
+    { nombre: 'sala reformer', foto: img.salaReformer, fotos: fotosSalaReformer, texto: '[Descripción breve: luz, piso, ambiente.]', items: ['3 reformers', 'Máx. 3 personas', '[m²]'] },
     { nombre: 'sala de danza', foto: img.salaDanza, fotos: fotosSalaDanza,
       texto: 'Espacio amplio, luminoso, versátil y equipado para diferentes disciplinas de movimiento.',
       items: ['70 m²', '4 m de alto', 'Piso de madera', 'Espejos', 'Sonido profesional', 'Aire acondicionado y calefacción'],
