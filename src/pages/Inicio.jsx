@@ -19,13 +19,30 @@ function conResaltado(texto, frase) {
   return <>{texto.slice(0, i)}<Encerrado>{frase}</Encerrado>{texto.slice(i + frase.length)}</>;
 }
 
+// Separa las líneas del título en palabras numeradas (--n) para animarlas una tras otra.
+function palabrasTitulo(lineas) {
+  let n = 0;
+  return lineas.map((linea, i) => (
+    <span key={i} className="hero__linea">
+      {linea.split(' ').map((palabra, j) => (
+        <span key={j}>
+          {j > 0 && ' '}
+          <span className="hero__palabra" style={{ '--n': n++ }}>{palabra}</span>
+        </span>
+      ))}
+      <br />
+    </span>
+  ));
+}
+
 export default function Inicio() {
   return (
     <>
       <section className="contenedor hero">
         <div className="hero__texto">
           <h1 className="hero__titulo">
-            {inicio.titulo.map((linea, i) => <span key={i}>{linea}<br /></span>)}
+            {/* Cada palabra entra por separado, como un cuerpo que se mueve (ver .hero__palabra). */}
+            {palabrasTitulo(inicio.titulo)}
             <Garabato tipo="destello" className="hero__destello" />
             <Garabato tipo="destello" className="hero__destello hero__destello--chico" />
           </h1>

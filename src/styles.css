@@ -592,3 +592,40 @@ p { margin: 0; }
   .hero__marco .carrusel { width: 88%; margin: 0 auto; }
   .sello { left: -4px; }
 }
+
+/* Entrada animada del texto de la portada (una sola vez, al cargar):
+   1. las palabras del título suben una tras otra con un pequeño vaivén,
+   2. aparece la bajada y se dibuja el círculo de "a tu ritmo",
+   3. aparecen los botones, la nota con su flecha y los destellos;
+   después los destellos titilan suave. */
+@keyframes palabra-entra {
+  0% { opacity: 0; transform: translateY(.55em) rotate(-6deg); }
+  60% { opacity: 1; transform: translateY(-.06em) rotate(2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes aparecer-suave { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes dibujar { to { stroke-dashoffset: 0; } }
+@keyframes brotar { 0% { transform: scale(0) rotate(-40deg); } 70% { transform: scale(1.2) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes titilar { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .45; scale: .8; } }
+@keyframes balanceo { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+.hero__palabra { display: inline-block; transform-origin: 50% 100%; animation: palabra-entra .8s cubic-bezier(.3, 1.3, .5, 1) both; animation-delay: calc(.15s + var(--n) * .16s); }
+/* "expresa" se balancea una vez al final, como un pequeño gesto. */
+.hero__linea:last-of-type .hero__palabra:last-child { animation: palabra-entra .8s cubic-bezier(.3, 1.3, .5, 1) both, balanceo .9s ease-in-out 1.75s; animation-delay: calc(.15s + var(--n) * .16s), 1.75s; }
+.hero__bajada, .hero__botones { animation: aparecer-suave .7s ease both; }
+.hero__bajada { animation-delay: .95s; }
+.hero__botones { animation-delay: 1.35s; }
+.hero .encerrado__circulo path { stroke-dasharray: 3; stroke-dashoffset: 3; animation: dibujar 1.1s ease-in-out 1.5s forwards; }
+.hero__nota .nota__texto { animation: aparecer-suave .6s ease 2.4s both; }
+.hero__nota .flecha path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar .5s ease-out 2.1s forwards; }
+.hero__nota .flecha path:last-child { animation-delay: 2.55s; animation-duration: .25s; }
+.hero__destello { animation: brotar .6s cubic-bezier(.34, 1.56, .64, 1) 1.9s both, titilar 3.2s ease-in-out 3s infinite; }
+.hero__destello--chico { animation-delay: 2.1s, 3.8s; }
+.hero__rayitas path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dibujar .5s ease-out 1.2s forwards; }
+@keyframes sello-entra { 0% { scale: 0; } 70% { scale: 1.12; } 100% { scale: 1; } }
+.hero .sello { animation: sello-entra .6s cubic-bezier(.34, 1.56, .64, 1) 1.6s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__palabra, .hero__bajada, .hero__botones, .hero__nota .nota__texto, .hero__destello, .hero .sello { animation: none; }
+  .hero .encerrado__circulo path, .hero__nota .flecha path, .hero__rayitas path { animation: none; stroke-dashoffset: 0; }
+}
