@@ -583,3 +583,12 @@ p { margin: 0; }
   .regala__deco--asterisco { left: -22px; top: -18px; }
   .regala__deco--corazon { right: -22px; bottom: 18px; }
 }
+
+/* Portada en celular: todo centrado (texto, botones y carrusel). */
+@media (max-width: 720px) {
+  .hero__texto { text-align: center; }
+  .hero__bajada { margin-left: auto; margin-right: auto; }
+  .hero__botones { justify-content: center; }
+  .hero__marco .carrusel { width: 88%; margin: 0 auto; }
+  .sello { left: -4px; }
+}
