@@ -76,7 +76,7 @@ export default function MovimientoRegala() {
         ))}
       </h2>
       {esquinas.map((e, i) => frases[i] && (
-        <div key={e.lugar} className={`regala__esquina regala__esquina--${e.lugar}`} style={{ '--orden': e.orden }}>
+        <div key={e.lugar} className={`regala__esquina regala__esquina--${e.lugar}`} style={{ '--orden': e.orden, '--i': i }}>
           <p className="regala__frase">{frases[i]}</p>
           <Flecha hacia={e.hacia} className="regala__flecha" />
         </div>
