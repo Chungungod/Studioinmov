@@ -133,8 +133,11 @@ export const talleres = [
   { foto: img.equipo, tag: 'ARTE MARCIAL', nombre: 'Karate', resena: 'Técnica, disciplina y concentración a través de un arte marcial.',
     horario: 'Viernes 19:00', horarios: [{ dia: 'VIERNES', horas: ['19:00'] }],
     sala: 'Sala de danza' },
-  { foto: img.evento2, tag: 'PRÓXIMAMENTE', nombre: 'Gimnasia artística', resena: '[Descripción breve del taller de gimnasia artística.]',
-    horario: '[Profesora y contacto por confirmar]' },
+  { foto: img.evento2, tag: 'NIÑAS Y NIÑOS · PRÓXIMAMENTE', nombre: 'Gimnasia artística',
+    resena: 'Gimnasia artística para niñas y niños con MORONIGYM: movimiento, diversión y confianza, respetando el ritmo de cada alumno.',
+    tituloDescripcion: '¿qué es MORONIGYM?',
+    descripcion: 'MORONIGYM es una escuela de gimnasia artística que promueve el desarrollo integral de niñas y niños a través del movimiento y la diversión. Fomentamos la disciplina, la confianza, la creatividad y el trabajo en equipo, respetando los ritmos de aprendizaje de cada alumno.\n\nNuestro objetivo es formar deportistas felices, seguros y apasionados por la gimnasia.',
+    profesores: ['MORONIGYM'], horario: 'Horario por confirmar' },
 ];
 
 export const profesores = [
