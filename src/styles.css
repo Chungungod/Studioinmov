@@ -730,3 +730,8 @@ p { margin: 0; }
   .profe--animada .profe__foto img { transform: rotate(var(--giro)); }
   .profe__subrayado path, .profe__flecha path { stroke-dashoffset: 0 !important; animation: none !important; }
 }
+
+/* Eventos: mensaje cuando no hay eventos vigentes */
+.eventos-vacio { padding: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.eventos-vacio h2 { font-size: 36px; color: var(--teal); }
+.eventos-vacio p { font-size: 17px; line-height: 1.6; }

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { inicio } from '../data/contenido.js';
+import { useContenido } from '../lib/contenido.js';
+import { cajaFecha, eventosVigentes } from '../lib/eventos.js';
 import { carruselInicio } from '../data/imagenes.js';
 import Carrusel from '../components/Carrusel.jsx';
 import FotoOCarrusel from '../components/FotoOCarrusel.jsx';
@@ -36,6 +38,8 @@ function palabrasTitulo(lineas) {
 }
 
 export default function Inicio() {
+  // Los 3 próximos eventos (los que ya pasaron se ocultan solos).
+  const proximos = eventosVigentes(useContenido('eventos')).slice(0, 3);
   return (
     <>
       <section className="contenedor hero">
@@ -115,23 +119,28 @@ export default function Inicio() {
         texto={`Clase de prueba a ${inicio.claseDePrueba} y un cafecito de cortesía en tu primera clase.`}
         boton="Reservar en AgendaPro" a={AGENDAPRO_URL} />
 
-      <section className="contenedor seccion">
-        <div className="cabecera-seccion" style={{ marginBottom: 40 }}>
-          <h2 className="titulo-seccion">próximos eventos</h2>
-          <Link className="link-flecha" to="/eventos">Ver todos →</Link>
-        </div>
-        <Grilla>
-          {inicio.proximosEventos.map((e) => (
-            <article key={e.titulo} className="tarjeta evento-mini">
-              <div className="fecha-caja"><span>{e.dia}</span><span>{e.mes}</span></div>
-              <div style={{ minWidth: 0 }}>
-                <h3>{e.titulo}</h3>
-                <p>{e.detalle}</p>
-              </div>
-            </article>
-          ))}
-        </Grilla>
-      </section>
+      {proximos.length > 0 && (
+        <section className="contenedor seccion">
+          <div className="cabecera-seccion" style={{ marginBottom: 40 }}>
+            <h2 className="titulo-seccion">próximos eventos</h2>
+            <Link className="link-flecha" to="/eventos">Ver todos →</Link>
+          </div>
+          <Grilla>
+            {proximos.map((e) => {
+              const { dia, mes } = cajaFecha(e);
+              return (
+                <article key={e._id} className="tarjeta evento-mini">
+                  <div className="fecha-caja"><span>{dia}</span><span>{mes}</span></div>
+                  <div style={{ minWidth: 0 }}>
+                    <h3>{e.titulo}</h3>
+                    <p>{e.fecha || e.datos}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </Grilla>
+        </section>
+      )}
     </>
   );
 }

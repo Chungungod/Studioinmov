@@ -88,6 +88,9 @@ function Campo({ campo, valor, onChange, carpeta }) {
   const id = useId();
   let control;
   switch (campo.tipo) {
+    case 'fecha':
+      control = <input id={id} type="date" value={valor ?? ''} onChange={(e) => onChange(e.target.value)} />;
+      break;
     case 'textoLargo':
       control = <textarea id={id} rows={4} value={valor ?? ''} onChange={(e) => onChange(e.target.value)} />;
       break;

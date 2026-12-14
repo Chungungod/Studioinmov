@@ -18,11 +18,6 @@ export const inicio = {
     { nombre: 'Tamara', clase: 'Pilates reformer', texto: 'me encantan las clases la profesora esta siempre atenta y el ambiente es maravilloso' },
   ],
   calificacion: '5.0 en AgendaPro · 5 reseñas',
-  proximosEventos: [
-    { dia: '05', mes: 'DIC', titulo: 'Danza de Guinea con Joela Spadaro', detalle: '18:00 · Multinivel, con percusión en vivo' },
-    { dia: '06', mes: 'DIC', titulo: 'Recibe liviano el 2027', detalle: '10:30 a 13:00 · Movimiento, escritura y reiki' },
-    { dia: '··', mes: 'PRONTO', titulo: 'Danzas afro peruanas con Roberto Calumani', detalle: 'Clase única de 2 horas · Invitado desde Lima' },
-  ],
 };
 
 // Frases escritas "a mano" (tipografía Caveat), como en las piezas de Instagram.
@@ -148,11 +143,13 @@ export const profesores = [
   { nombre: 'Pamela Guajardo', foto: img.profePG, tags: ['PILATES REFORMER'], bio: '[Formación, años de experiencia y lo que la mueve, en 2–3 líneas.]', clases: ['Pilates reformer'] },
 ];
 
+// Eventos. "inicio" y "fin" (AAAA-MM-DD) hacen que el evento se oculte solo
+// cuando ya pasó; sin fechas se muestra siempre. "fecha" es el texto que se ve.
 export const eventos = [
-  { foto: img.evento1, fecha: 'SÁBADO 5 DE DICIEMBRE · 18:00', titulo: 'Danza de Guinea con Joela Spadaro', detalle: 'Bailarina argentina residente en Brasil, formada en Guinea Conakry, donde vivió 8 años. Clase intensiva multinivel para todo público, con percusión en vivo.', datos: 'Emilia Téllez 4707 · Inscripción con @celestesolislibertad', link: 'https://www.instagram.com/celestesolislibertad/', cta: 'Inscribirme' },
-  { foto: img.evento2, fecha: 'DOMINGO 6 DE DICIEMBRE · 10:30 A 13:00', titulo: 'Recibe liviano el 2027', detalle: 'Encuentro de cierre de ciclo en tres momentos: movimiento consciente, escritura y reflexión, y reiki con cristaloterapia. No necesitas experiencia previa.', datos: '$27.000 por persona · $50.000 por 2 personas · Con @reiki.grounding', link: 'https://www.instagram.com/reiki.grounding/', cta: 'Reservar cupo' },
-  { foto: img.evento3, fecha: '[FECHA]', titulo: 'Danzas afro peruanas con Roberto Calumani', detalle: 'Clase única de 2 horas con el artista, bailarín, profesor y coreógrafo invitado desde Lima, Perú. Por primera vez en Studio INMOV.', datos: '[Hora] · [Valor] · Inscripción por DM', link: 'https://www.instagram.com/studioinmov/', cta: 'Pedir información' },
-  { foto: img.evento1, fecha: 'ABRIL A JUNIO 2027', titulo: "Formación con Oumar N'diaye Martinos", detalle: 'Formación en danza guineana con el maestro de maestrxs y director de Baafila, ex miembro de Ballet Africains. Fechas por anunciar.', datos: 'Con @baafiladance', link: 'https://www.instagram.com/baafiladance/', cta: 'Mantenerme informada' },
+  { foto: img.evento1, inicio: '2026-12-05', fecha: 'SÁBADO 5 DE DICIEMBRE · 18:00', titulo: 'Danza de Guinea con Joela Spadaro', detalle: 'Bailarina argentina residente en Brasil, formada en Guinea Conakry, donde vivió 8 años. Clase intensiva multinivel para todo público, con percusión en vivo.', datos: 'Emilia Téllez 4707 · Inscripción con @celestesolislibertad', link: 'https://www.instagram.com/celestesolislibertad/', cta: 'Inscribirme' },
+  { foto: img.evento2, inicio: '2026-12-06', fecha: 'DOMINGO 6 DE DICIEMBRE · 10:30 A 13:00', titulo: 'Recibe liviano el 2027', detalle: 'Encuentro de cierre de ciclo en tres momentos: movimiento consciente, escritura y reflexión, y reiki con cristaloterapia. No necesitas experiencia previa.', datos: '$27.000 por persona · $50.000 por 2 personas · Con @reiki.grounding', link: 'https://www.instagram.com/reiki.grounding/', cta: 'Reservar cupo' },
+  { foto: img.evento3, fecha: 'FECHA POR CONFIRMAR', titulo: 'Danzas afro peruanas con Roberto Calumani', detalle: 'Clase única de 2 horas con el artista, bailarín, profesor y coreógrafo invitado desde Lima, Perú. Por primera vez en Studio INMOV.', datos: '[Hora] · [Valor] · Inscripción por DM', link: 'https://www.instagram.com/studioinmov/', cta: 'Pedir información' },
+  { foto: img.evento1, inicio: '2027-04-01', fin: '2027-06-30', fecha: 'ABRIL A JUNIO 2027', titulo: "Formación con Oumar N'diaye Martinos", detalle: 'Formación en danza guineana con el maestro de maestrxs y director de Baafila, ex miembro de Ballet Africains. Fechas por anunciar.', datos: 'Con @baafiladance', link: 'https://www.instagram.com/baafiladance/', cta: 'Mantenerme informada' },
 ];
 
 // Promoción vigente: se muestra en la portada y en Tarifas.

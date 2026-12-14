@@ -4,6 +4,7 @@
 // y el que se importa con el botón "Cargar contenido actual".
 import { eventos, horarios, profesores, talleres, tarifas } from './contenido.js';
 import { ilustracion, img } from './imagenes.js';
+import { eventoVigente } from '../lib/eventos.js';
 
 // Las fotos que vienen con el sitio se guardan como "local:nombre".
 // Las que se suben desde el panel se guardan como URL completa.
@@ -135,10 +136,12 @@ export const secciones = [
     titulo: 'Eventos',
     singular: 'evento',
     resumen: (d) => d.titulo,
-    detalle: (d) => d.fecha,
+    detalle: (d) => (eventoVigente(d) ? d.fecha : `${d.fecha || ''} · ya pasó (no se muestra)`),
     campos: [
       { clave: 'titulo', etiqueta: 'Título', tipo: 'texto', obligatorio: true },
-      { clave: 'fecha', etiqueta: 'Fecha', tipo: 'texto', ayuda: 'Ej: SÁBADO 5 DE DICIEMBRE · 18:00' },
+      { clave: 'inicio', etiqueta: 'Día del evento', tipo: 'fecha', ayuda: 'Pasada esta fecha, el evento se oculta solo. Déjalo vacío si aún no hay fecha.' },
+      { clave: 'fin', etiqueta: 'Último día (solo si dura varios días)', tipo: 'fecha', ayuda: 'Ej: una formación de abril a junio: aquí va el último día.' },
+      { clave: 'fecha', etiqueta: 'Fecha como se lee en el sitio', tipo: 'texto', ayuda: 'Ej: SÁBADO 5 DE DICIEMBRE · 18:00' },
       { clave: 'detalle', etiqueta: 'Descripción', tipo: 'textoLargo' },
       { clave: 'datos', etiqueta: 'Datos prácticos', tipo: 'texto', ayuda: 'Valor, lugar, cómo inscribirse' },
       { clave: 'cta', etiqueta: 'Texto del botón', tipo: 'texto', ayuda: 'Ej: Inscribirme' },
